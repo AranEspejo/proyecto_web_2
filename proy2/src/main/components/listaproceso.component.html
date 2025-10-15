@@ -1,0 +1,50 @@
+<div class="proceso-container">
+  <h2>Listado de Procesos</h2>
+
+  <div class="filtros-creacion-container">
+    
+    <div class="busqueda-filtro">
+      <input 
+        type="text" 
+        [(ngModel)]="filtroTexto" 
+        (ngModelChange)="aplicarFiltros()"
+        placeholder="Buscar por nombre o descripción..."
+      />
+
+      <select [(ngModel)]="filtroEstado" (ngModelChange)="aplicarFiltros()">
+        <option value="todos">Todos los Estados</option>
+        <option value="publicado">Publicado</option>
+        <option value="borrador">Borrador</option>
+        <option value="inactivo">Inactivo (Eliminado)</option>
+      </select>
+      
+      <select [(ngModel)]="filtroCategoria" (ngModelChange)="aplicarFiltros()">
+        <option value="todos">Todas las Categorías</option>
+        <option value="Recursos Humanos">Recursos Humanos</option>
+        <option value="Finanzas">Finanzas</option>
+        <option value="Servicio al Cliente">Servicio al Cliente</option>
+      </select>
+    </div>
+
+    <button (click)="crearNuevoProceso()">
+      CREAR Nuevo Proceso
+    </button>
+  </div>
+
+  <hr>
+
+  <ul *ngIf="procesosFiltrados.length > 0" class="lista-procesos">
+    <li *ngFor="let proceso of procesosFiltrados">
+      <div class="proceso-detalle">
+        <strong>{{ proceso.nombre }}</strong> 
+        <span [class]="'estado-' + proceso.estado">{{ proceso.estado | uppercase }}</span>
+        <p>{{ proceso.descripcion }}</p>
+        <small>Categoría: {{ proceso.categoria }}</small>
+      </div>
+      <button>Ver Detalles</button>
+    </li>
+  </ul>
+  
+  <p *ngIf="procesosFiltrados.length === 0">No se encontraron procesos que coincidan con los criterios de búsqueda/filtro.</p>
+
+</div>
